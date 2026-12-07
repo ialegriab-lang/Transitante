@@ -1,34 +1,96 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Transitante</title>
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://use.typekit.net/jdb3unp.css">
 
-    <script src="script.js" defer></script>
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
+    <div class="inicio">
+
+        <img src="img/Artboard 2.png" alt="Postal"
+            class="movible" id="img2" draggable="false">
+
+        <img src="img/Artboard 3.png" alt="Caligrafía"
+            class="movible" id="img3" draggable="false">
+
+        <img src="img/Artboard 4.png" alt="Collage"
+            class="movible" id="img4" draggable="false">
+
+        <img src="img/Artboard 5.png" alt="Recorte"
+            class="movible" id="img5" draggable="false">
+
+        <img src="img/Artboard 6.png" alt="Sobre"
+            class="movible" id="img6" draggable="false">
+
+        <img src="img/Artboard 7.png" alt="Bota"
+            class="movible" id="img7" draggable="false">
+
+        <img src="img/Artboard 8.png" alt="Boletos"
+            class="movible" id="img8" draggable="false">
+
+    
+<!-- Elementos editoriales -->
+
+<div class="info-editorial">
+  <span class="numero">ARCHIVE Nº 001</span>
+
+  <h2>Isabella Alegre</h2>
+
+  <p class="subtitulo">
+    A COLLECTION OF UNSENT LETTERS
+  </p>
+</div>
+
+<div class="coordenadas">
+  <span>LOCATION / 001</span>
+  <p>LATITUDE XX° XX′</p>
+  <p>LONGITUDE XX° XX′</p>
+</div>
+
+<div class="anotacion">
+  Some memories never leave.
+</div>
+
+<div class="etiqueta">
+ <p>FIG. 001 — PERSONAL ARCHIVE</p> 
+</div>
+
+        <div class="contenido">
+
+            <h1>Transitante</h1>
+
+            <h2>Cartas por enviar</h2>
+ <button id="enter-btn" class="action-btn" type="button">
+Entra al servicio de envíos
+ </button>
+
+  </div>
+
+    </div>
+
     <nav>
         <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="about.html">Acerca de</a></li>
-            <li><a href="contact.html">Contacto</a></li>
+            <li>
+                <a href="about.html">Acerca de</a>
+                <a href="../ialegriab-lang/index.html">
+                    Contacto
+                    <img src="img/contact.svg" alt="Contacto"
+                        width="30" height="30">
+                </a>
+            </li>
         </ul>
     </nav>
-
-    <h1>Transitante</h1>
-    <h2>Cartas sin enviar</h2>
-    <h3>Entra al servicio de envíos</h3>
-
-    <button id="enter-btn" class="action-btn" type="button">
-        Entrar <span>↗</span>
-    </button>
 
 </body>
 </html>
