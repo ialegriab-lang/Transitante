@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transitante | Destinos</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mapa.css">
+
+    <script src="js/mapa.js" defer></script>
+</head>
+
+<body class="pagina-mapa">
+
+    <nav>
+        <ul>
+            <li>
+                <a href="index.html">Inicio</a>
+                <a href="about.html">Acerca de</a>
+                <a href="../ialegriab-lang/index.html">
+                    Contacto
+                 
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="destinos">
+
+    <h1>Transitante</h1>
+    <h2>Cartas por enviar</h2>
+    <h3>Selecciona tu próximo destino</h3>
+
+    <div class="contenedor-mapa">
+
+        <div class="mapa-interactivo" id="mapa">
+
+            <img src="img/Artboard 11.svg"
+                class="mapa-base"
+                alt="Mapa del mundo"
+                draggable="false">
+
+            <button class="destino" id="mexico">
+                <span>México</span>
+            </button>
+
+            <button class="destino" id="colombia">
+                <span>Colombia</span>
+            </button>
+
+            <button class="destino" id="francia">
+                <span>Francia</span>
+            </button>
+
+            <button class="destino" id="malta">
+                <span>Malta</span>
+            </button>
+
+            <button class="destino" id="japon">
+                <span>Japón</span>
+            </button>
+
+        </div>
+
+        <div class="controles-mapa">
+            <button id="zoom-in">+</button>
+            <button id="zoom-out">−</button>
+            <button id="reset-mapa">↺</button>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

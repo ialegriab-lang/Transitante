@@ -1,0 +1,483 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+.pagina-mapa {
+    margin: 0;
+    padding: 0;
+
+    display: block;
+    position: relative;
+
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background-color: #F2EBDD;
+
+    background-image:
+        linear-gradient(#d5d0c6 1px, transparent 1px),
+        linear-gradient(90deg, #d5d0c6 1px, transparent 1px);
+
+    background-size: 25px 25px;
+    background-repeat: repeat;
+}
+
+
+/* CONTENIDO PRINCIPAL */
+
+.destinos {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    padding: 20px 4%;
+
+    text-align: center;
+    background: transparent;
+}
+
+
+/* TÍTULOS */
+
+.pagina-mapa h1 {
+    font-family: var(--font-title);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: normal;
+    color: var(--accent2-color);
+
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    line-height: 0.9;
+}
+
+.pagina-mapa h2 {
+    font-family: var(--font-body);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: normal;
+    color: var(--accent-color);
+
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+}
+
+.pagina-mapa h3 {
+    font-family: var(--font-family);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: normal;
+    color: var(--dark-color);
+
+    text-align: center;
+    margin: 15px 0;
+}
+
+
+/* CONTENEDOR DEL MAPA */
+
+.contenedor-mapa {
+    position: relative;
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 20px auto;
+    padding: 0;
+
+    overflow: hidden;
+    background: transparent;
+}
+
+
+/* MAPA INTERACTIVO */
+
+.mapa-interactivo {
+    position: relative;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+
+/* IMAGEN DEL MAPA */
+
+.mapa-base {
+    position: static;
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: contain;
+    background: transparent;
+
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+
+/* PUNTOS INTERACTIVOS */
+
+.destino {
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: var(--accent2-color);
+
+    transform: translate(-50%, -50%);
+
+    box-shadow: 0 0 12px rgba(0, 20, 202, 0.7);
+
+    cursor: pointer;
+    z-index: 2;
+
+    transition: scale 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+
+/* ONDA EXPANSIVA */
+
+.destino::before {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 18px;
+    height: 18px;
+
+    border: 1px solid var(--accent2-color);
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    animation: palpitar 2.5s ease-out infinite;
+}
+
+
+/* ANIMACIÓN DE LA ONDA */
+
+@keyframes palpitar {
+
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0;
+    }
+
+}
+
+
+/* ANIMACIÓN DEL BRILLO */
+
+.destino::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+    background-color: var(--accent2-color);
+
+    pointer-events: none;
+
+    animation: brillo 2.5s ease-in-out infinite;
+}
+
+@keyframes brillo {
+
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(0, 20, 202, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 18px rgba(0, 20, 202, 0.9);
+    }
+
+}
+
+
+/* NOMBRES DE LOS PAÍSES OCULTOS */
+
+.destino span {
+    position: absolute;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translate(-50%, 8px);
+
+    font-family: var(--font-family);
+    font-size: 18px;
+    font-weight: normal;
+
+    color: var(--accent2-color);
+    background-color: var(--light-color);
+
+    padding: 5px 12px;
+    border-radius: 5px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease,
+                transform 0.3s ease,
+                visibility 0.3s ease;
+}
+
+
+/* EFECTO HOVER EN COMPUTADORA */
+
+@media (hover: hover) {
+
+    .destino:hover {
+        scale: 1.15;
+
+        box-shadow: 0 0 20px rgba(0, 20, 202, 0.9);
+
+        z-index: 5;
+    }
+
+    .destino:hover span {
+        opacity: 1;
+        visibility: visible;
+
+        transform: translate(-50%, 0);
+    }
+
+}
+
+
+/* REACCIÓN AL TOCAR O SELECCIONAR */
+
+.destino:focus {
+    scale: 1.15;
+    z-index: 5;
+}
+
+.destino:focus span,
+.destino:active span {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, 0);
+}
+
+.destino:focus-visible {
+    outline: 2px solid var(--accent2-color);
+    outline-offset: 5px;
+}
+
+
+/* POSICIONES DE LOS PAÍSES */
+
+#mexico {
+    left: 22%;
+    top: 56%;
+}
+
+#colombia {
+    left: 29%;
+    top: 65%;
+}
+
+#francia {
+    left: 49%;
+    top: 41%;
+}
+
+#malta {
+    left: 52%;
+    top: 50%;
+}
+
+#japon {
+    left: 84%;
+    top: 50%;
+}
+
+
+/* DESFASE DE LAS ANIMACIONES */
+
+#mexico::before {
+    animation-delay: 0s;
+}
+
+#colombia::before {
+    animation-delay: 0.5s;
+}
+
+#francia::before {
+    animation-delay: 1s;
+}
+
+#malta::before {
+    animation-delay: 1.5s;
+}
+
+#japon::before {
+    animation-delay: 2s;
+}
+
+
+/* CONTROLES DE ZOOM */
+
+.controles-mapa {
+    position: absolute;
+
+    bottom: 15px;
+    right: 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    z-index: 10;
+}
+
+
+/* BOTONES DE ZOOM */
+
+.controles-mapa button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid var(--accent2-color);
+    border-radius: 50%;
+
+    background-color: var(--light-color);
+    color: var(--accent2-color);
+
+    font-size: 22px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.controles-mapa button:hover {
+    background-color: var(--accent2-color);
+    color: var(--light-color);
+}
+
+
+/* ADAPTACIÓN PARA CELULAR */
+
+@media screen and (max-width: 768px) {
+
+    .destinos {
+        padding: 20px 3%;
+    }
+
+    .contenedor-mapa {
+        width: 100%;
+        margin: 25px auto;
+    }
+
+    .mapa-base {
+        width: 100%;
+        height: auto;
+    }
+
+    .destino {
+        width: 10px;
+        height: 10px;
+    }
+
+    .destino::before {
+        width: 14px;
+        height: 14px;
+    }
+
+    .destino span {
+        font-size: 14px;
+        bottom: 20px;
+        padding: 4px 8px;
+    }
+
+    .controles-mapa {
+        position: relative;
+
+        bottom: auto;
+        right: auto;
+
+        flex-direction: row;
+        justify-content: center;
+
+        margin: 30px auto 10px;
+    }
+
+    .controles-mapa button {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+
+}
+
+
+/* ACCESIBILIDAD: REDUCIR MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .destino::before {
+        animation: none;
+        transform: translate(-50%, -50%);
+    }
+
+    .destino::after {
+        animation: none;
+    }
+
+    .destino,
+    .destino span,
+    .mapa-interactivo {
+        transition: none;
+    }
+
+}
