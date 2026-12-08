@@ -120,50 +120,53 @@ Amiga mia dentro de todas las cosas que quiero cumplir a tu lado la más valiosa
     ===================================== */
 
     mexico: {
+    nombre: "Paris",
+    destino: "México",
+    saludo: "Paris...",
 
-        nombre: "Nombre",
+    bloques: crearBloques([
 
-        destino: "México",
+        `No puedo evitar contradecirme cuando pienso en ti.
 
-        saludo: "Querida...",
+Por una parte, me llena de rabia el simple hecho de que cruces por mi mente. Te veo y siento mi sangre hervir, escucho tus risas a lo lejos y mis ojos se llenan de lágrimas. Escucho tu nombre y lo único que quiero es volver en el tiempo.
 
-        bloques: crearBloques([
+¿No te da vergüenza verme a la cara? ¿Escuchar mis sollozos y ver mis lágrimas? ¿Será que estoy esperando demasiado de ti al pensar que, quizá, en lo más profundo de tu mente todavía exista una pequeña parte que piense en mí?
 
-            /* TEXTO 1 */
+A veces creo que siempre has sido así: egoísta, alguien que piensa que, si las cosas no son a su manera, entonces no hay manera. Pero otras veces vuelvo a recordar y todo parece reescribirse.
 
-            `Escribe aquí la primera parte de la carta.`,
+Porque antes de todas las peleas, antes de todo el llanto y antes de aquello que terminó por romperme, solo éramos tú y yo.`,
 
+        `Quizá eso es lo que extraño de ti: el antes. La primera mirada, la primera conversación, la primera risa. Aquel primer salón que compartimos y que me gustaba tanto. Tus brazos, cuando sentía que nadie más podía cuidarme como tú. Incluso recuerdo con cariño aquellos días en los que todavía no sabíamos lo que terminaríamos siendo el uno para el otro.
 
-            /* TEXTO 2 */
+Las primeras flores, la primera cita, el primer beso. Amo esos recuerdos que tengo contigo, cuando me siento sola y triste pienso en ellos como si siguiéramos ahí. Hubo momentos en los que realmente fui tan feliz a tu lado. Y quizá por eso me cuesta tanto asimilar que tus acciones irresponsables fueran el motivo por el que me partí en dos un tiempo después.
 
-            `Escribe aquí la segunda parte de la carta.`,
+No puedo evitar preguntarme por qué. ¿Por qué, sabiendo que me tenías ahí? ¿Sabiendo que estar a tu lado era lo único que quería y que te había elegido a ti, y solo a ti, aun así encontrabas maneras de castigarme? ¿Por qué todo tenía que convertirse en una pelea? ¿Por qué, cuando yo te entregaba todo de mí para que pudieras confiar tan solo un poco más, a tus ojos seguía sin ser suficiente? ¿Cómo podía no ser honesta contigo si te había entregado todo lo que tenía de mi?`,
 
+        `Antes de que todo terminara, fui yo quien decidió ponerle fin a nuestra relación, pero, incluso ahora, nunca he sabido realmente qué pasó por tu mente. ¿Qué sentiste? ¿Te dolió? ¿Te arrepientes de algo? ¿Alguna vez te detuviste a pensar en todo lo que estaba pasando frente a ti?
 
-            /* TEXTO 3 */
+Cuando hablo de ti, no tengo nada bueno que decir y créeme que hablo demasiado de ti. Me irrita más no poder, porque significa que sigues ahí, ocupando un espacio en mi cabeza cuando lo último que quiero es saber de ti.
 
-            `Escribe aquí la tercera parte de la carta.`,
+Quisiera que te fueras. Que desaparecieras de mi vida y que jamás volvieras a cruzarte en mi camino.
 
+Pero, si algo quisiera pedirte, sería que algún día, cuando hayas cumplido todo aquello que soñabas, cuando hayas obtenido todo lo que alguna vez quisiste y te encuentres en la cima del mundo, me recuerdes. Que me recuerdes como un mal sueño que te persigue, como una culpa que te carcome. Que cada vez que estés cerca de olvidarme, aparezca ese dolor punzante que me causaste. Que, por un instante, consigas sentir siquiera una pequeña parte de lo que yo tuve que vivir.`,
 
-            /* TEXTO 4 */
+        `Pero sé que probablemente no será así. No te creo lo suficientemente maduro ni responsable como para asumir el dolor que dejaste detrás. Tu camino va a seguir y el recuerdo vago de mi memoria se disolverá y vivirás como tendrás que vivir.
 
-            `Escribe aquí la cuarta parte de la carta.`
+Y, aunque me cueste admitirlo, lo único que puedo desearte es que en el futuro seas un poco más inteligente de lo que fuiste conmigo. Que cuando encuentres al verdadero amor de tu vida, no repitas con alguien más aquello que tanto daño me hizo.
 
-        ], [
+Esta será la última carta que tendrás por mi parte. En cuanto a mí, tendré que aprender a vivir sin este rencor. Tendré que encontrar la manera de perdonarte, no porque lo merezcas, sino porque no quiero seguir viviendo dentro de la pesadilla que dejaste en mí.
 
-            /* DESCRIPCIONES DE LAS FOTOGRAFÍAS */
+Y quizá algún día, cuando vuelva a escuchar tu nombre, ya no tenga ganas de llorar ni de regresar en el tiempo. Quizá simplemente recuerde que alguna vez exististe y que, a pesar de todo, logré seguir adelante.`
 
-            "Descripción de la primera fotografía.",
+    ], [
 
-            "Descripción de la segunda fotografía.",
+        "Antes de que todo se rompiera.",
+        "Quizá lo que extraño es el antes.",
+        "El recuerdo que quisiera que te persiguiera.",
+        "La última carta."
 
-            "Descripción de la tercera fotografía.",
-
-            "Descripción de la cuarta fotografía."
-
-        ])
-
-    },
-
+    ])
+},
 
     /* =====================================
        COLOMBIA — MY FRIENDS
@@ -304,9 +307,9 @@ Quiero consentirte y regalarte todos tus sueños, porque siento que te los debo.
 
         `El día de hoy cometí un crimen que ha extendido mi tiempo detrás de rejas, mucho más de lo que pensé. Desde hace un año he querido autoconvencerme de que lo nuestro fue una tragedia, una digna de pertenecer a una novela o a alguna de las historias que relataban los cuentos que leía de pequeña. Me gusta pensar que nuestro destino fue escrito bajo las estrellas de aquella noche en la que decías que me bajarías la luna entera. Pero quizá esa solo fue mi manera de conciliar el sueño después de despertar de mis pesadillas.
 
-Durante ese mes, al que todavía relato como el mejor de mi vida, juré que por fin había conocido a mi príncipe, a mi salvador, a aquel que me protegería a pesar del mar, la tierra y los países que nos separarían. Sabía que lo nuestro tendría sus retos, pero nunca conté con que la verdadera amenaza se encontraría en el lugar más asqueroso y vil: dentro de mí.`,
+Durante ese mes, al que todavía relato como el mejor de mi vida, juré que por fin había conocido a mi príncipe, a mi salvador, a aquel que me protegería a pesar del mar, tierra y países que nos separaban. Sabía que lo nuestro tendría sus retos, pero nunca conté con que la verdadera amenaza se encontraría en el lugar más asqueroso y vil dentro de mí.`,
 
-        `Mi niño de pelo quebrado y ojos oscuros y profundos que reflejan las olas del mar. Moriría una y otra vez por volver a pasar unos minutos en aquella playa tan bella, recostada sobre tu regazo; por volver a ver esa sonrisa que pensé que algún día sería solo mía; por volver a bailar contigo las noches de los jueves, como si fuéramos los únicos dentro de aquel lugar. Quizá lo único que quisiera sería poder cambiarme a una realidad en la que nunca te hubiera fallado.`,
+        `Mi niño de pelo quebrado, ojos oscuros y profundos que reflejan las olas del mar. Moriría una y otra vez por volver a pasar unos minutos en aquella playa tan bella, recostada sobre tu regazo; por volver a ver esa sonrisa que pensé que algún día sería solo mía; por volver a bailar contigo las noches de los jueves, como si fuéramos los únicos dentro de aquel lugar. Quizá lo único que quisiera sería poder cambiarme a una realidad en la que nunca te hubiera fallado.`,
 
         `Sin ningún derecho, ¿con qué autoridad podría siquiera permitirme extrañarte? Al final, lo más probable es que mi recuerdo para ti sea simplemente uno amargo. Pero, a pesar de todo, hoy decidí volver a sentirme cercana a ti y volví a mirar aquellas fotos, fotos que llevaba muchísimo tiempo sin ver. Ahora siento que mi sentencia por la culpa y el dolor que causé es más longeva que nunca.`,
 
@@ -316,10 +319,10 @@ Esos pensamientos y promesas se sentían tan lejanos en mi vida hasta que te enc
 
     ], [
 
-        "Un destino escrito bajo las estrellas.",
-        "Los jueves en los que el mundo era nuestro.",
-        "Una sentencia sin fecha de término.",
-        "La boda que todavía te debo."
+        "Mi salvador.",
+        "Muchos lugares que recordar.",
+        "La mejor hamburguesa.",
+        "Ultima noche."
 
     ])
     }
@@ -892,6 +895,7 @@ comprobarSobre();
 botonListo.addEventListener("click", () => {
 
     detenerAudios();
+    marcarCartaLeida();
 
     archivo.classList.add("terminada");
 
@@ -935,6 +939,26 @@ function guardarDecision(estado) {
 
         console.error(
             "No se pudo guardar la decisión.",
+            error
+        );
+
+    }
+
+}
+
+function marcarCartaLeida() {
+
+    try {
+
+        localStorage.setItem(
+            `transitante-leida-${pais}`,
+            "true"
+        );
+
+    } catch (error) {
+
+        console.error(
+            "No se pudo marcar la carta como leída.",
             error
         );
 

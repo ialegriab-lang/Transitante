@@ -63,6 +63,38 @@ function cambiarPagina(ruta) {
 }
 
 
+try {
+
+    document.querySelectorAll(".destino").forEach(boton => {
+
+        if (localStorage.getItem(
+            `transitante-leida-${boton.id}`
+        ) === "true") {
+
+            boton.classList.add("leida");
+
+            const nombreDestino =
+                boton.querySelector("span").textContent.trim();
+
+            boton.setAttribute(
+                "aria-label",
+                `${nombreDestino}, carta leída`
+            );
+
+        }
+
+    });
+
+} catch (error) {
+
+    console.error(
+        "No se pudo comprobar qué cartas ya se leyeron.",
+        error
+    );
+
+}
+
+
 
 
 document.querySelectorAll(".destino").forEach(boton => {

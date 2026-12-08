@@ -42,7 +42,6 @@
     background: transparent;
 }
 
-
 /* TÍTULOS */
 
 .pagina-mapa h1 {
@@ -160,7 +159,18 @@
     z-index: 2;
 
     transition: scale 0.3s ease,
-                box-shadow 0.3s ease;
+                box-shadow 0.3s ease,
+                opacity 0.3s ease;
+}
+
+.destino.leida {
+    opacity: 0.32;
+    box-shadow: none;
+}
+
+.destino.leida::before,
+.destino.leida::after {
+    animation: none;
 }
 
 

@@ -279,7 +279,7 @@ button.action-btn {
     font-family: var(--font-family);
     font-size: clamp(0.8rem, 1.2vw, 1rem);
     letter-spacing: 0.08em;
-    background-color: rgba(255, 255, 255, 0.58);
+    background-color: var(--light-color);
     color: var(--dark-color);
     border: 1px solid rgba(0, 20, 202, 0.38);
     border-radius: 999px;
