@@ -85,14 +85,34 @@ try {
 
     });
 
+    document.querySelectorAll(".destino").forEach(boton => {
+
+        localStorage.removeItem(
+            `transitante-leida-${boton.id}`
+        );
+
+    });
+
 } catch (error) {
 
     console.error(
-        "No se pudo comprobar qué cartas ya se leyeron.",
+        "No se pudo comprobar o restablecer el estado de lectura.",
         error
     );
 
 }
+
+window.addEventListener("pagehide", () => {
+
+    document.querySelectorAll(".destino.leida")
+        .forEach(boton => {
+
+            boton.classList.remove("leida");
+            boton.removeAttribute("aria-label");
+
+        });
+
+});
 
 
 
