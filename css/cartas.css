@@ -1,0 +1,1064 @@
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+html:has(.pagina-carta) {
+    height: auto;
+    overflow-y: auto;
+    background-color: #F2EBDD;
+}
+
+body.pagina-carta {
+    margin: 0;
+    padding: 0;
+    display: block;
+    position: relative;
+
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    max-height: none;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background-color: #F2EBDD;
+
+    background-image:
+        linear-gradient(#d5d0c6 1px, transparent 1px),
+        linear-gradient(90deg, #d5d0c6 1px, transparent 1px);
+
+    background-size: 25px 25px;
+
+    animation: aparecerCarta 0.8s ease both;
+}
+
+.pagina-carta * {
+    box-sizing: border-box;
+}
+
+.pagina-carta [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   TRANSICIONES GENERALES
+========================================= */
+
+@keyframes aparecerCarta {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+body.pagina-carta.saliendo {
+    animation: salirCarta 0.6s ease both;
+}
+
+@keyframes salirCarta {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   PANTALLA DE INTRODUCCIÓN
+========================================= */
+
+.introduccion {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background-color: #F2EBDD;
+
+    background-image:
+        linear-gradient(#d5d0c6 1px, transparent 1px),
+        linear-gradient(90deg, #d5d0c6 1px, transparent 1px);
+
+    background-size: 25px 25px;
+
+    text-align: center;
+
+    z-index: 1000;
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+.introduccion.ocultar {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-subtitulo {
+    font-family: var(--font-body);
+    font-size: 22px;
+
+    color: var(--accent-color);
+
+    margin: 0 0 25px;
+
+    animation: subirTexto 1.2s ease both;
+}
+
+.introduccion h1 {
+    font-family: var(--font-title);
+    font-size: clamp(3rem, 9vw, 8rem);
+    font-weight: normal;
+
+    color: var(--accent2-color);
+
+    margin: 0;
+    line-height: 1;
+
+    animation: subirTexto 1.2s 0.3s ease both;
+}
+
+.introduccion h2 {
+    font-family: var(--font-family);
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    font-weight: normal;
+
+    color: var(--dark-color);
+
+    margin: 15px 0;
+
+    animation: subirTexto 1.2s 0.7s ease both;
+}
+
+@keyframes subirTexto {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   ARCHIVO DE LA CARTA
+========================================= */
+
+.archivo-carta {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-height: none;
+
+    overflow: visible;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 1.5s ease;
+}
+
+.archivo-carta.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.archivo-carta.terminada {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.encabezado-carta {
+    position: relative;
+    display: block;
+
+    width: 100%;
+
+    padding: 40px 20px 10px;
+
+    text-align: center;
+    background: transparent;
+}
+
+.encabezado-carta h1 {
+    font-family: var(--font-title);
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: normal;
+
+    color: var(--accent2-color);
+
+    margin: 0;
+    line-height: 1;
+}
+
+.encabezado-carta h2 {
+    font-family: var(--font-body);
+    font-size: 25px;
+    font-weight: normal;
+
+    color: var(--accent-color);
+
+    margin: 0;
+}
+
+.encabezado-carta p {
+    font-family: var(--font-family);
+    font-size: 20px;
+
+    color: var(--dark-color);
+
+    margin: 20px 0;
+}
+
+
+/* =========================================
+   CONTENEDOR PRINCIPAL DE LA CARTA
+========================================= */
+
+.carta {
+    position: relative;
+
+    width: 85%;
+    max-width: 1000px;
+
+    height: auto;
+    max-height: none;
+
+    margin: 20px auto;
+    padding: 50px;
+
+    background: transparent;
+
+    overflow: visible;
+}
+
+.saludo {
+    font-family: var(--font-body);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: normal;
+
+    color: var(--accent-color);
+
+    margin: 0 0 60px;
+}
+
+#contenido-carta {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: 80px;
+}
+
+
+/* =========================================
+   DISTRIBUCIÓN DE FOTOS Y TEXTOS
+========================================= */
+
+.bloque-carta {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    width: 100%;
+    height: auto;
+
+    gap: 60px;
+
+    margin: 0;
+}
+
+
+/* FOTO IZQUIERDA */
+
+.bloque-carta:not(.invertido) .foto-carta {
+    grid-column: 1;
+    grid-row: 1;
+
+    transform: rotate(-3deg);
+}
+
+.bloque-carta:not(.invertido) .texto-carta {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+
+/* FOTO DERECHA */
+
+.bloque-carta.invertido .foto-carta {
+    grid-column: 2;
+    grid-row: 1;
+
+    transform: rotate(3deg);
+}
+
+.bloque-carta.invertido .texto-carta {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+
+/* =========================================
+   CUERPO DEL TEXTO
+========================================= */
+
+.texto-carta {
+    width: 100%;
+    min-width: 0;
+
+    height: auto;
+    max-height: none;
+
+    font-family: var(--font-family), sans-serif;
+
+    font-weight: 400;
+    font-style: normal;
+
+    font-size: 24px;
+
+    color: var(--dark-color);
+
+    line-height: 1.6;
+    text-align: left;
+
+    overflow: visible;
+    overflow-wrap: break-word;
+}
+
+.texto-carta p {
+    margin: 0;
+
+    white-space: pre-line;
+}
+
+
+/* FORZAR LA TIPOGRAFÍA DE LAS CARTAS */
+
+.pagina-carta .texto-carta,
+.pagina-carta .texto-carta p {
+    font-family: var(--font-family);
+
+    font-weight: 400;
+    font-style: normal;
+
+    font-size: 24px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FOTOGRAFÍAS INTERACTIVAS
+========================================= */
+
+.pagina-carta .foto-carta {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 4 / 5;
+
+    align-self: center;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+
+    perspective: 1200px;
+
+    overflow: visible;
+
+    cursor: pointer;
+
+    transition: scale 0.3s ease;
+}
+
+.foto-interior {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+
+    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* VOLTEAR FOTO */
+
+.foto-carta.volteada .foto-interior {
+    transform: rotateY(180deg);
+}
+
+
+/* CARAS DE LA FOTOGRAFÍA */
+
+.foto-frente,
+.foto-reverso {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 12px;
+
+    background-color: var(--light-color);
+
+    border: 1px solid #d8cbb8;
+
+    box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.12);
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    overflow: hidden;
+}
+
+.foto-frente img,
+.foto-reverso img {
+    position: static;
+    display: block;
+
+    width: 100%;
+    height: 0;
+    min-height: 0;
+
+    flex: 1 1 0;
+
+    object-fit: cover;
+
+    pointer-events: none;
+}
+
+
+/* TEXTO DE LAS FOTOGRAFÍAS */
+
+.foto-frente .pie-foto {
+    display: block;
+
+    font-family: var(--font-family);
+    font-size: 14px;
+
+    color: var(--accent2-color);
+
+    text-align: center;
+
+    padding: 12px 0 5px;
+}
+
+.foto-reverso {
+    transform: rotateY(180deg);
+}
+
+.foto-reverso .pie-foto {
+    display: block;
+
+    font-family: var(--font-family);
+    font-size: 17px;
+
+    color: var(--accent2-color);
+
+    text-align: center;
+
+    margin: 12px 0 5px;
+}
+
+@media (hover: hover) {
+
+    .pagina-carta .foto-carta:hover {
+        scale: 1.03;
+    }
+
+}
+
+.foto-carta:focus-visible {
+    outline: 2px solid var(--accent2-color);
+    outline-offset: 6px;
+}
+
+
+/* =========================================
+   AUDIO AMBIENTAL
+========================================= */
+
+.audio-ambiente {
+    display: flex;
+    justify-content: center;
+
+    margin: 20px auto 40px;
+}
+
+.pagina-carta #boton-audio {
+    position: relative;
+
+    width: auto;
+    height: auto;
+
+    padding: 12px 25px;
+
+    background: transparent;
+
+    color: var(--accent2-color);
+
+    border: 1px solid var(--accent2-color);
+    border-radius: 30px;
+
+    font-family: var(--font-family);
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.pagina-carta #boton-audio:hover {
+    background: var(--accent2-color);
+    color: var(--light-color);
+}
+
+
+/* =========================================
+   RECUERDOS SONOROS
+========================================= */
+
+.recuerdo-sonoro {
+    width: 100%;
+    max-width: 500px;
+
+    margin: 0;
+    align-self: flex-start;
+    padding: 25px;
+
+    border: 1px dashed var(--accent2-color);
+    border-radius: 8px;
+
+    background-color: var(--light-color);
+
+    text-align: center;
+}
+
+.recuerdo-sonoro p {
+    font-family: var(--font-family);
+    font-size: 20px;
+
+    color: var(--accent2-color);
+
+    margin: 0 0 15px;
+}
+
+.recuerdo-sonoro audio {
+    display: block;
+    width: 100%;
+}
+
+
+/* =========================================
+   OBJETOS PNG ARRASTRABLES
+========================================= */
+
+.pagina-carta .carta .objeto-movible {
+    position: absolute;
+
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    height: auto;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: contain;
+
+    pointer-events: auto !important;
+
+    cursor: grab;
+
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    z-index: 30;
+
+    transition:
+        scale 0.25s ease,
+        filter 0.25s ease;
+}
+
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.pagina-carta .objeto-movible:hover {
+    scale: 1.08;
+
+    filter: drop-shadow(
+        3px 5px 6px rgba(0, 0, 0, 0.15)
+    );
+}
+
+
+/* EFECTO AL ARRASTRAR */
+
+.pagina-carta .objeto-movible.arrastrando {
+    cursor: grabbing;
+
+    scale: 1.1;
+}
+
+
+/* OBJETO 1 */
+
+.pagina-carta .carta .objeto1 {
+    width: 34%;
+    top: 1%;
+    left: 80%;
+    right: auto;
+    bottom: auto;
+    rotate: 12deg;
+}
+
+/* OBJETO 2 */
+
+.pagina-carta .carta .objeto2 {
+    width: 36%;
+    top: 23%;
+    left: -4%;
+    right: auto;
+    bottom: auto;
+    rotate: -15deg;
+}
+
+/* OBJETO 3 */
+
+.pagina-carta .carta .objeto3 {
+    width: 31%;
+    top: 45%;
+    left: 85%;
+    right: auto;
+    bottom: auto;
+    rotate: 10deg;
+}
+
+/* OBJETO 4 */
+
+.pagina-carta .carta .objeto4 {
+    width: 41%;
+    top: 68%;
+    left: -3%;
+    right: auto;
+    bottom: auto;
+    rotate: -12deg;
+}
+
+/* OBJETO 5 */
+
+.pagina-carta .carta .objeto5 {
+    width: 35%;
+    top: 92%;
+    left: 15%;
+    right: auto;
+    bottom: auto;
+    rotate: 8deg;
+}
+.despedida {
+    color: var(--accent2-color);
+
+    text-align: right;
+
+    margin: 80px 0 20px;
+}
+
+.despedida p {
+    font-family: var(--font-family);
+    font-size: 22px;
+
+    margin: 0;
+}
+
+.despedida h2 {
+    font-family: var(--font-title);
+    font-size: 55px;
+    font-weight: normal;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   NAVEGACIÓN DE LA CARTA
+========================================= */
+
+.navegacion-carta {
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    width: 85%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 30px 0 60px;
+
+    z-index: 50;
+}
+
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.pagina-carta #volver-mapa,
+.pagina-carta #listo-btn,
+.pagina-carta #enviar-btn,
+.pagina-carta #guardar-btn,
+.pagina-carta #regresar-final {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    height: auto;
+
+    padding: 12px 30px;
+
+    border: 1px solid var(--accent2-color);
+    border-radius: 30px;
+
+    background-color: var(--accent2-color);
+
+    color: var(--light-color);
+
+    font-family: var(--font-family);
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.pagina-carta #volver-mapa:hover,
+.pagina-carta #listo-btn:hover,
+.pagina-carta #enviar-btn:hover,
+.pagina-carta #regresar-final:hover {
+    background-color: var(--light-color);
+
+    color: var(--accent2-color);
+
+    transform: translateY(-3px);
+}
+
+.pagina-carta #guardar-btn {
+    background-color: transparent;
+
+    color: var(--accent2-color);
+}
+
+.pagina-carta #guardar-btn:hover {
+    background-color: var(--accent2-color);
+
+    color: var(--light-color);
+}
+
+
+/* =========================================
+   PANTALLA FINAL
+========================================= */
+
+.pantalla-final {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background-color: #F2EBDD;
+
+    background-image:
+        linear-gradient(#d5d0c6 1px, transparent 1px),
+        linear-gradient(90deg, #d5d0c6 1px, transparent 1px);
+
+    background-size: 25px 25px;
+
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    overflow-y: auto;
+
+    z-index: 2000;
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+.pantalla-final.visible {
+    opacity: 1;
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+
+/* =========================================
+   SOBRE DE LA CARTA
+========================================= */
+
+.sobre-final {
+    position: relative;
+    display: block;
+
+    width: 220px;
+    max-width: 55%;
+    height: auto;
+
+    margin-bottom: 35px;
+
+    animation: flotarSobre 3s ease-in-out infinite;
+}
+
+@keyframes flotarSobre {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+
+}
+
+
+/* =========================================
+   TEXTOS DE LA PANTALLA FINAL
+========================================= */
+
+.pantalla-final h1 {
+    font-family: var(--font-title);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: normal;
+
+    color: var(--accent2-color);
+
+    margin: 0;
+
+    line-height: 1.1;
+}
+
+.pantalla-final p {
+    font-family: var(--font-family);
+    font-size: clamp(18px, 3vw, 25px);
+
+    color: var(--accent-color);
+
+    margin: 20px 0 35px;
+}
+
+.opciones-finales {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+
+/* =========================================
+   ANIMACIÓN DE ENVÍO
+========================================= */
+
+.sobre-final.enviado {
+    animation: enviarSobre 1.5s ease-in-out forwards;
+}
+
+@keyframes enviarSobre {
+
+    0% {
+        transform: translate(0, 0) rotate(0);
+
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(350px, -250px) rotate(-25deg);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================
+   ADAPTACIÓN A CELULARES
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .carta {
+        width: 92%;
+
+        padding: 25px;
+    }
+
+    #contenido-carta {
+        gap: 50px;
+    }
+
+    .saludo {
+        margin-bottom: 35px;
+    }
+
+    .bloque-carta {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 30px;
+    }
+
+    .bloque-carta:not(.invertido) .foto-carta,
+    .bloque-carta.invertido .foto-carta {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .bloque-carta:not(.invertido) .texto-carta,
+    .bloque-carta.invertido .texto-carta {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .pagina-carta .foto-carta {
+        max-width: 400px;
+
+        justify-self: center;
+    }
+
+    .pagina-carta .texto-carta,
+    .pagina-carta .texto-carta p {
+        font-size: 18px;
+    }
+
+
+    /* PNG MÁS GRANDES EN CELULARES */
+
+    .pagina-carta .carta .objeto-movible {
+        max-width: 130px;
+    }
+
+
+    .navegacion-carta {
+        width: 90%;
+
+        justify-content: center;
+    }
+
+    .opciones-finales {
+        gap: 12px;
+    }
+
+    .sobre-final {
+        width: 160px;
+    }
+
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.pagina-carta,
+    body.pagina-carta.saliendo,
+    .introduccion h1,
+    .introduccion h2,
+    .intro-subtitulo,
+    .sobre-final,
+    .sobre-final.enviado {
+        animation: none;
+    }
+
+    .introduccion,
+    .archivo-carta,
+    .foto-interior,
+    .foto-carta,
+    .objeto-movible,
+    .pantalla-final {
+        transition: none;
+    }
+
+    .sobre-final.enviado {
+        opacity: 0;
+    }
+
+}

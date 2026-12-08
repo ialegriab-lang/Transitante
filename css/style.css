@@ -9,30 +9,57 @@
 
 
 
+
+
 :root {
     --light-color: #fff5e0;
     --dark-color: #333;
-    --accent-color: #ff6f61; 
+    --accent-color: #ff6f61;
     --accent2-color: #0014ca;
 
-    --font-title: 'Parlare', sans-serif;  
-    --font-family: 'itc-bradley-handn-std', sans-serif;
+    --font-title: 'parlare', sans-serif;
+    --font-family: 'ITC-Bradley-Hand-Std', sans-serif;
     --font-body: 'club-lithographer', sans-serif;
 }
-
 body {
-    font-family: var(--font-body);
+    font-family: var(--font-family);
     color: var(--dark-color);
     background-color: var(--light-color);
 }
 
 nav {
-    background-color: var(--light-color);
+    background-color: transparent;
     color: var(--dark-color);
     text-decoration: none;
     font-family: var(--font-family);
     font-size: 1rem;
     text-align: end;
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+nav a img {
+    display: block;
+    width: 30px;
+    height: 30px;
+}
+
+nav a:focus-visible {
+    outline: 2px solid var(--accent2-color);
+    outline-offset: 3px;
+    border-radius: 50%;
 }
 
 h1 {
@@ -91,10 +118,10 @@ body {
     font-family: var(--font-body);
     color: var(--dark-color);
 
-    background-color: #faf7ee;
+    background-color: #F2EBDD;
     background-image:
-        linear-gradient(#d8d5cc 1px, transparent 1px),
-        linear-gradient(90deg, #d8d5cc 1px, transparent 1px);
+        linear-gradient(#d5d0c6 1px, transparent 1px),
+        linear-gradient(90deg, #d5d0c6 1px, transparent 1px);
 
     background-size: 25px 25px;
     background-repeat: repeat;
@@ -106,15 +133,29 @@ body {
     position: relative;
     width: 100%;
     aspect-ratio: 1920 / 1080;
+    min-height: 100svh;
     margin: auto;
     overflow: hidden;
 
     /* Fondo cuadriculado */
-    background-color: #faf7ee;
+    background-color: #F2EBDD;
     background-image:
-        linear-gradient(#d8d5cc 1px, transparent 1px),
-        linear-gradient(90deg, #d8d5cc 1px, transparent 1px);
+        linear-gradient(#d5d0c6 1px, transparent 1px),
+        linear-gradient(90deg, #d5d0c6 1px, transparent 1px);
     background-size: 25px 25px;
+}
+
+nav.inicio-nav {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 120;
+}
+
+nav.inicio-nav a {
+    border-radius: 50%;
+    background: rgba(242, 235, 221, 0.9);
+    box-shadow: 0 2px 8px rgba(51, 45, 37, 0.12);
 }
 
 /* IMÁGENES INTERACTIVAS */
@@ -143,107 +184,134 @@ body {
     scale: 1.03;
 }
 #img3 {
-    width: 29%;
+    width: 22%;
     left: 1%;
-    top: 4%;
-    rotate: -22deg;
+    top: 17%;
+    rotate: -16deg;
 }
 
 /* Caligrafía japonesa */
 #img2 {
-    width: 50%;
-    left: 34%;
+    width: 40%;
+    left: 31%;
     top: -5%;
     rotate: -5deg;
 }
 
 /* Collage izquierdo */
 #img7 {
-    width: 40%;
-    left: -10%;
-    top: 36%;
+    width: 30%;
+    left: -5%;
+    top: 46%;
     rotate: 7deg;
 }
 
 /* Recorte superior derecho */
 #img6 {
-    width: 30%;
-    left: 73%;
-    top: 24%;
+    width: 22%;
+    left: 79%;
+    top: 25%;
 }
 
 /* Sobre derecho */
 #img5 {
-    width: 35%;
-    left: 70%;
-    top: 43%;
+    width: 25%;
+    left: 75%;
+    top: 52%;
     rotate: 17deg;
 }
 
 /* Bota */
 #img8 {
-    width: 25%;
-    left: 11%;
-    top: 60%;
+    width: 19%;
+    left: 16%;
+    top: 72%;
 }
 
 /* Boletos de avión */
 #img4 {
-    width: 38%;
-    left: 50%;
-    top: 60%;
-    rotate: -16deg;
+    width: 28%;
+    left: 57%;
+    top: 66%;
+    rotate: -12deg;
 }
 
 /* TEXTOS CENTRALES */
 
 .contenido {
     position: absolute;
-    top: 33%;
+    top: 34%;
     left: 50%;
     transform: translateX(-50%);
-    width: 100%;
+    width: 74%;
+    max-width: 980px;
+    padding: 1.2rem 1.5rem;
+
+    background: rgba(242, 235, 221, 0.82);
+    border: 1px solid rgba(0, 20, 202, 0.14);
+    border-radius: 28px;
+    box-shadow: 0 12px 30px rgba(51, 45, 37, 0.08);
+
     text-align: center;
-    z-index: 3;
+    z-index: 10;
     pointer-events: none;
 }
 
+.contenido h1 {
+    font-size: clamp(4rem, 10.5vw, 9rem);
+    line-height: 0.88;
+    white-space: nowrap;
+}
+
+.contenido h2 {
+    margin: 0.75rem 0 1.1rem;
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+}
 
 /* BOTÓN */
 
 button.action-btn {
-    display: inline-block;
-    padding: 0.9vw 2vw;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0.85rem 1.6rem;
     font-family: var(--font-family);
-    font-size: 2vw;
-    background-color: transparent;
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    letter-spacing: 0.08em;
+    background-color: rgba(255, 255, 255, 0.58);
     color: var(--dark-color);
-    border: 1px solid #929acb;
-    border-radius: 30px;
+    border: 1px solid rgba(0, 20, 202, 0.38);
+    border-radius: 999px;
     cursor: pointer;
     pointer-events: auto;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 button.action-btn:hover {
-    background-color: #3549e7;
+    background-color: var(--accent2-color);
     color: white;
+    transform: translateY(-2px);
 }
 
+button.action-btn:focus-visible {
+    outline: 2px solid var(--accent2-color);
+    outline-offset: 4px;
+}
 
 .info-editorial {
   position: absolute;
-  z-index: 100;
-  top: 3%;
+  z-index: 20;
+  top: 7%;
   left: 3%;
   pointer-events: none;
 }
 
-.info-editorial h1 {
-  color: #3155A6;
-  font-family: sans-serif;
-  font-size: clamp(32px, 5vw, 90px);
-  margin: 8px 0;
-  letter-spacing: -4px;
+.info-editorial h2 {
+  margin: 0.4rem 0;
+  font-size: clamp(1.5rem, 3.5vw, 2.6rem);
+  line-height: 1;
+  text-align: left;
 }
 
 .numero,
@@ -251,16 +319,16 @@ button.action-btn:hover {
 .coordenadas,
 .etiqueta {
   font-family: sans-serif;
-  font-size: 10px;
-  letter-spacing: 1px;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
 }
 
 .coordenadas {
   position: absolute;
-  z-index: 100;
+  z-index: 20;
   left: 3%;
-  bottom: 4%;
-  color: #3155A6;
+  bottom: 2%;
+  color: var(--accent2-color);
   pointer-events: none;
 }
 
@@ -270,22 +338,125 @@ button.action-btn:hover {
 
 .anotacion {
   position: absolute;
-  z-index: 100;
-  right: 5%;
-  top: 8%;
+  z-index: 20;
+  right: 4%;
+  top: 11%;
+  max-width: 22rem;
   color: #E77B64;
-  font-family: cursive;
-  font-size: 20px;
+  font-family: var(--font-family);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.35;
+  text-align: right;
   pointer-events: none;
 }
 
 .etiqueta {
   position: absolute;
-  z-index: 100;
-  left: 52%;
-  bottom: 3%;
+  z-index: 20;
+  right: 3%;
+  bottom: 2%;
   color: #292929;
   pointer-events: none;
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+    .inicio {
+        aspect-ratio: auto;
+        min-height: 100svh;
+    }
+
+    nav.inicio-nav {
+        top: 0.75rem;
+        right: 0.75rem;
+    }
+
+    #img2 {
+        width: 54%;
+        left: 39%;
+        top: -2%;
+    }
+
+    #img3 {
+        width: 38%;
+        left: -7%;
+        top: 20%;
+    }
+
+    #img7 {
+        width: 42%;
+        left: -9%;
+        top: 48%;
+    }
+
+    #img6 {
+        width: 31%;
+        left: 75%;
+        top: 29%;
+    }
+
+    #img5 {
+        width: 34%;
+        left: 72%;
+        top: 59%;
+    }
+
+    #img8 {
+        width: 28%;
+        left: 12%;
+        top: 75%;
+    }
+
+    #img4 {
+        width: 40%;
+        left: 55%;
+        top: 78%;
+    }
+
+    .contenido {
+        top: 38%;
+        width: 92%;
+        padding: 1rem 0.5rem;
+        border-radius: 20px;
+    }
+
+    .contenido h1 {
+        font-size: clamp(2.6rem, 11vw, 4.5rem);
+    }
+
+    .contenido h2 {
+        margin: 0.65rem 0 0.9rem;
+        font-size: clamp(1.3rem, 5vw, 1.8rem);
+    }
+
+    button.action-btn {
+        padding: 0.75rem 0.95rem;
+        font-size: clamp(0.62rem, 2.6vw, 0.85rem);
+        letter-spacing: 0.06em;
+    }
+
+    .info-editorial {
+        top: 4%;
+        left: 4%;
+    }
+
+    .info-editorial h2 {
+        font-size: clamp(1.35rem, 6vw, 2rem);
+    }
+
+    .numero,
+    .subtitulo,
+    .coordenadas,
+    .etiqueta {
+        font-size: clamp(0.45rem, 2vw, 0.6rem);
+    }
+
+    .anotacion {
+        top: 20%;
+        right: 5%;
+        max-width: 52%;
+        font-size: clamp(0.85rem, 3.4vw, 1rem);
+    }
 }
 /* TRANSICIÓN ENTRE PÁGINAS */
 

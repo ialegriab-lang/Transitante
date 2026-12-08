@@ -1,49 +1,102 @@
 
+/* MAPA INTERACTIVO */
+
 const mapa = document.getElementById("mapa");
 
 let escala = 1;
 
 
-// ACTUALIZAR ZOOM
+/* ACTUALIZAR ZOOM */
 
 function actualizarZoom() {
-
     mapa.style.transform = `scale(${escala})`;
+}
+
+
+/* ACERCAR */
+
+document.getElementById("zoom-in").addEventListener("click", () => {
+
+    escala = Math.min(escala + 0.15, 2);
+
+    actualizarZoom();
+
+});
+
+
+/* ALEJAR */
+
+document.getElementById("zoom-out").addEventListener("click", () => {
+
+    escala = Math.max(escala - 0.15, 1);
+
+    actualizarZoom();
+
+});
+
+
+/* RESTABLECER */
+
+document.getElementById("reset-mapa").addEventListener("click", () => {
+
+    escala = 1;
+
+    actualizarZoom();
+
+});
+
+
+/* FUNCIÓN PARA CAMBIAR DE PÁGINA CON FADE */
+
+function cambiarPagina(ruta) {
+
+    if (document.body.classList.contains("saliendo")) return;
+
+    document.body.classList.add("saliendo");
+
+    setTimeout(() => {
+
+        window.location.href = ruta;
+
+    }, 600);
 
 }
 
 
-// ACERCAR
-
-document.getElementById("zoom-in")
-    .addEventListener("click", () => {
-
-        escala = Math.min(escala + 0.15, 2);
-
-        actualizarZoom();
-
-    });
 
 
-// ALEJAR
+document.querySelectorAll(".destino").forEach(boton => {
 
-document.getElementById("zoom-out")
-    .addEventListener("click", () => {
+    boton.addEventListener("click", () => {
 
-        escala = Math.max(escala - 0.15, 1);
+        const pais = boton.id;
 
-        actualizarZoom();
+        cambiarPagina(`cartas.html?destino=${pais}`);
 
     });
 
+});
 
-// RESTABLECER MAPA
 
-document.getElementById("reset-mapa")
-    .addEventListener("click", () => {
 
-        escala = 1;
 
-        actualizarZoom();
+const botonVolver = document.getElementById("volver-btn");
+
+if (botonVolver) {
+
+    botonVolver.addEventListener("click", () => {
+
+        cambiarPagina("index.html");
 
     });
+
+}
+
+
+/* RESTABLECER TRANSICIÓN */
+
+window.addEventListener("pageshow", () => {
+
+    document.body.classList.remove("saliendo");
+
+});

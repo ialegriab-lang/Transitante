@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Transitante | Cartas</title>
+
+    <!-- TIPOGRAFÍAS -->
+
+    <link rel="stylesheet"
+          href="https://use.typekit.net/jdb3unp.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cartas.css">
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/cartas.js" defer></script>
+
+</head>
+
+<body class="pagina-carta">
+
+    <nav>
+        <ul>
+            <li>
+                <a href="../ialegriab-lang/index.html"
+                   aria-label="Contacto"
+                   title="Contacto">
+                    <img src="img/contact.svg" alt="">
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- INTRODUCCIÓN -->
+
+    <section class="introduccion" id="introduccion">
+
+        <p class="intro-subtitulo">
+            Carta para...
+        </p>
+
+        <h1 id="intro-titulo"></h1>
+
+        <h2 id="intro-destino"></h2>
+
+    </section>
+
+
+    <!-- ARCHIVO PRINCIPAL -->
+
+    <main class="archivo-carta" id="archivo" inert>
+
+
+        <!-- ENCABEZADO -->
+
+        <header class="encabezado-carta">
+
+            <h1>Transitante</h1>
+
+            <h2>Cartas por enviar</h2>
+
+            <p id="nombre-destino"></p>
+
+        </header>
+
+
+        <!-- AUDIO AMBIENTAL -->
+
+        <div class="audio-ambiente">
+
+            <button id="boton-audio" type="button">
+                ♫ Transcripción
+            </button>
+
+            <audio id="audio-ambiente"
+                   loop
+                   preload="none">
+            </audio>
+
+        </div>
+
+
+        <!-- CARTA -->
+
+        <section class="carta">
+
+            <h2 class="saludo" id="saludo"></h2>
+
+
+            <!-- CONTENIDO PERSONALIZADO -->
+
+            <div id="contenido-carta"></div>
+
+
+            <!-- DESPEDIDA -->
+
+            <div class="despedida">
+
+                <p>Con cariño,</p>
+
+                <h2>Transitante.</h2>
+
+            </div>
+
+
+            <!-- CINCO IMÁGENES ARRASTRABLES -->
+
+            <img class="objeto-movible objeto1"
+                 id="objeto1"
+                 alt="Recuerdo 1"
+                 draggable="false">
+
+            <img class="objeto-movible objeto2"
+                 id="objeto2"
+                 alt="Recuerdo 2"
+                 draggable="false">
+
+            <img class="objeto-movible objeto3"
+                 id="objeto3"
+                 alt="Recuerdo 3"
+                 draggable="false">
+
+            <img class="objeto-movible objeto4"
+                 id="objeto4"
+                 alt="Recuerdo 4"
+                 draggable="false">
+
+            <img class="objeto-movible objeto5"
+                 id="objeto5"
+                 alt="Recuerdo 5"
+                 draggable="false">
+
+        </section>
+
+
+        <!-- NAVEGACIÓN INFERIOR -->
+
+        <div class="navegacion-carta">
+
+            <button id="volver-mapa" type="button">
+                ← Volver a los destinos
+            </button>
+
+            <button id="listo-btn" type="button">
+                Listo →
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- PANTALLA FINAL -->
+
+    <section class="pantalla-final"
+             id="pantalla-final"
+             inert>
+
+        <img src="img/sobre.png"
+             class="sobre-final"
+             alt="Sobre de carta">
+
+        <h1 id="titulo-final">
+            ¿Quieres enviar esta carta?
+        </h1>
+
+        <p id="mensaje-final"></p>
+
+        <div class="opciones-finales"
+             id="opciones-finales">
+
+            <button id="enviar-btn" type="button">
+                Sí, enviar
+            </button>
+
+            <button id="guardar-btn" type="button">
+                No, guardar
+            </button>
+
+        </div>
+
+        <button id="regresar-final"
+                type="button"
+                hidden>
+
+            ← Volver a los destinos
+
+        </button>
+
+    </section>
+
+</body>
+
+</html>
