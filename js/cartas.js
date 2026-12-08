@@ -320,7 +320,7 @@ Esos pensamientos y promesas se sentían tan lejanos en mi vida hasta que te enc
     ], [
 
         "Mi salvador.",
-        "Muchos lugares que recordar.",
+        "Muchos lugares que  recordar.",
         "La mejor hamburguesa.",
         "Ultima noche."
 
