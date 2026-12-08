@@ -49,8 +49,16 @@ imagenes.forEach((imagen) => {
 
 });
 
-const botonEntrar = document.getElementById("enter-btn");
+/* TRANSICIÓN HACIA EL MAPA */
 
-botonEntrar.addEventListener("click", () => {
-    window.location.href = "pagina2.html";
+document.getElementById("enter-btn").addEventListener("click", (e) => {
+
+    e.preventDefault();
+
+    document.body.classList.add("saliendo");
+
+    setTimeout(() => {
+        window.location.href = "pagina2.html";
+    }, 600);
+
 });
